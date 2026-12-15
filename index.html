@@ -3,72 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شارك رأيك ودوّر العجلة</title>
+  <title>شارك رأيك ودور العجلة</title>
   <style>
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, Arial, sans-serif;
+    }
     body {
-      margin: 0; padding: 20px; background: #f4f6f9; color: #1f2937;
-      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      background: #f4f6f9;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
     }
     .card {
-      background: #fff; max-width: 430px; width: 100%; padding: 24px;
-      border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); text-align: center;
+      background: #ffffff;
+      max-width: 430px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
     }
-    h1 { font-size: 22px; margin-bottom: 8px; }
-    p { font-size: 14px; color: #4b5563; line-height: 1.6; }
-    .input-group { text-align: right; margin-top: 12px; }
-    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-    input {
-      width: 100%; padding: 11px 12px; border: 1px solid #d1d5db;
-      border-radius: 10px; font-size: 15px; outline: none;
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: bold;
+      color: #4b5563;
+      margin-bottom: 10px;
     }
-    input:focus { border-color: #2563eb; }
-    .wheel-wrap {
-      position: relative; width: 270px; height: 270px; margin: 20px auto;
-    }
-    canvas { width: 100%; height: 100%; border-radius: 50%; border: 6px solid #111827; }
-    .pointer {
-      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-      width: 0; height: 0; border-left: 14px solid transparent;
-      border-right: 14px solid transparent; border-top: 24px solid #ef4444; z-index: 2;
+    h1 {
+      font-size: 22px;
+      margin: 0 0 16px;
+      color: #111827;
     }
     .btn {
-      display: block; width: 100%; padding: 14px; margin-top: 12px;
-      border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer;
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
       text-decoration: none;
+      transition: 0.2s;
     }
-    .btn-review { background: #2563eb; color: #fff; }
-    .btn-spin { background: #10b981; color: #fff; }
-    .btn-spin:disabled { background: #9ca3af; cursor: not-allowed; }
+    .btn-review {
+      background: #2563eb;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    .btn-review:hover {
+      background: #1d4ed8;
+    }
+    .input-group {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    input {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #2563eb;
+    }
+    .error {
+      color: #dc2626;
+      font-size: 13px;
+      margin: 6px 0 10px;
+      display: none;
+    }
+    .wheel-wrap {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 20px auto;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid #1f2937;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+    }
+    .pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid #ef4444;
+      z-index: 10;
+    }
+    .btn-spin {
+      background: #16a34a;
+      color: #ffffff;
+      margin-top: 10px;
+    }
+    .btn-spin:hover:not(:disabled) {
+      background: #15803d;
+    }
+    .btn-spin:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
     .result {
-      margin-top: 16px; padding: 14px; border-radius: 12px;
-      background: #fef3c7; color: #92400e; font-weight: bold; display: none; line-height: 1.6;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 14px;
+      line-height: 1.6;
+      display: none;
     }
-    .error { color: #dc2626; font-size: 13px; margin-top: 8px; display: none; }
-    .small { font-size: 12px; color: #6b7280; margin-top: 10px; }
-
+    .small {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
+
   <div class="card">
-<div class="istikbal-text-logo" aria-label="istikbal meknes">
-  <svg width="26" height="22" viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 5C8 2 14 8 22 5C26 3.5 28.5 2 30 1.5V6.5C28.5 7 26 8.5 22 10C14 13 8 7 2 10V5Z" fill="#f59e0b"/>
-    <path d="M2 12.5C8 9.5 14 15.5 22 12.5C26 11 28.5 9.5 30 9V14C28.5 14.5 26 16 22 17.5C14 20.5 8 14.5 2 17.5V12.5Z" fill="#fbbf24"/>
-    <path d="M2 20C8 17 14 23 22 20C26 18.5 28.5 17 30 16.5V21.5C28.5 22 26 23.5 22 25C14 28 8 22 2 25V20Z" fill="#fcd34d"/>
-  </svg>
-  <div class="istikbal-word">istik<span>bal</span><span class="istikbal-sub"> meknes</span></div>
-</div>
+    <div class="brand">istikbal meknes</div>
+    <h1>شارك رأيك ودور العجلة 🎁</h1>
 
-  <h1>1. افتح صفحة التقييم على Google</h1>
-
-    <h1>شارك رأيك ودوّر العجلة 🎁</h1>
-
-    <!-- 1. رابط تقييم Google المباشر -->
-    <a id="reviewBtn" class="btn btn-review" href="https://g.page/r/Cdyj2Zr_9Wh8EBM/review" target="_blank">
+    <!-- 1. رابط التقييم على Google -->
+    <a id="reviewBtn" class="btn btn-review" href="https://g.page/r/CcjjrJ6xB5-oEBM/review" target="_blank">
       1️⃣ افتح صفحة التقييم على Google
     </a>
 
+    <!-- 2. معلومات المشارك -->
     <div class="input-group">
       <label for="userName">الاسم الكامل</label>
       <input type="text" id="userName" placeholder="مثلاً: محمد العلمي" />
@@ -81,6 +168,7 @@
 
     <div id="errorMsg" class="error"></div>
 
+    <!-- 3. عجلة الحظ -->
     <div class="wheel-wrap">
       <div class="pointer"></div>
       <canvas id="wheel" width="320" height="320"></canvas>
@@ -91,20 +179,20 @@
     </button>
 
     <div id="resultBox" class="result"></div>
-    <div class="small">مشاركة واحدة لكل رقم هاتف • ورّي الكود عند الكيس</div>
+    <div class="small">مشاركة واحدة لكل رقم هاتف • إبراز الكود عند الكيس</div>
   </div>
 
   <script>
-    // ضع رابط Web App اللي نسختي من Google Apps Script هنا:
-    const SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+    // ضع هنا رابط Web App ديال Google Apps Script الصحيح
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbym0tG6k0u8tJs6tvac6unahm915472qJ_G11N7b0-S1H151_Z1X1Q/exec";
 
-    // الجوائز + الوزن (كل ما كبر weight، كبر احتمال الربح)
+    // قائمة الجوائز ونسب الحظ (weight)
     const prizes = [
-      { label: "تخفيض 3%", color: "#3b82f6", weight: 44 },
-      { label: "حظ أوفر", color: "#6b7280", weight: 50 },
-      { label: "تخفيض 15%", color: "#f59e0b", weight: 0 },
-      { label: "قسيمة 50 درهم", color: "#8b5cf6", weight: 1 },
-      { label: "توصيل مجاني", color: "#ec4899", weight: 5 }
+      { label: "تخفيض 5%", color: "#fde047", weight: 40 },
+      { label: "أوفر حظ", color: "#e5e7eb", weight: 30 },
+      { label: "تخفيض 10%", color: "#93c5fd", weight: 15 },
+      { label: "قسيمة 50 درهم", color: "#86efac", weight: 10 },
+      { label: "توصيل مجاني", color: "#fca5a5", weight: 5 }
     ];
 
     const canvas = document.getElementById("wheel");
@@ -118,6 +206,7 @@
     let isSpinning = false;
     let reviewClicked = false;
 
+    // رسم العجلة
     function drawWheel() {
       const arc = (2 * Math.PI) / prizes.length;
       const radius = canvas.width / 2;
@@ -134,16 +223,18 @@
         ctx.save();
         ctx.translate(radius, radius);
         ctx.rotate(angle + arc / 2);
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = "#111827";
         ctx.font = "bold 14px Tahoma";
         ctx.textAlign = "right";
-        ctx.fillText(item.label, radius - 16, 5);
+        ctx.fillText(item.label, radius - 18, 5);
         ctx.restore();
       });
     }
+
+    // استدعاء رسم العجلة مباشرة عند فتح الصفحة
     drawWheel();
 
-    // اختيار جائزة حسب الوزن (Weight)
+    // اختيار جائزة حسب الوزن
     function pickWeightedIndex() {
       const totalWeight = prizes.reduce((sum, p) => sum + p.weight, 0);
       let random = Math.random() * totalWeight;
@@ -154,6 +245,7 @@
       return 0;
     }
 
+    // التحقق واش سبق له شارك من نفس المتصفح
     if (localStorage.getItem("wheel_played")) {
       spinBtn.disabled = true;
       spinBtn.textContent = "تمت المشاركة مسبقاً";
@@ -161,23 +253,25 @@
       resultBox.innerHTML = localStorage.getItem("wheel_played");
     }
 
+    // عند الضغط على زر التقييم
     reviewBtn.addEventListener("click", () => {
       if (localStorage.getItem("wheel_played") || reviewClicked) return;
       reviewClicked = true;
-      spinBtn.textContent = "جاري التحقق... انتظر 6 ثواني";
+      spinBtn.textContent = "جاري التحقق... انتظر 4 ثواني";
       setTimeout(() => {
         spinBtn.disabled = false;
-        spinBtn.textContent = "2️⃣ دوّر عجلة الحظ الآن!";
-      }, 6000);
+        spinBtn.textContent = "2️⃣ دوّر عجلة الحظ الآن";
+      }, 4000);
     });
 
-    spinBtn.addEventListener("click", async () => {
+    // عند الضغط على زر التدوير
+    spinBtn.addEventListener("click", () => {
       errorMsg.style.display = "none";
       const name = document.getElementById("userName").value.trim();
       const phone = document.getElementById("userPhone").value.trim();
 
       if (!name || phone.length < 8) {
-        errorMsg.textContent = "عافاك دخل الاسم الكامل ورقم هاتف صحيح قبل التدوير.";
+        errorMsg.textContent = "عفاك دخل الاسم الكامل ورقم تليفون صحيح قبل التدوير.";
         errorMsg.style.display = "block";
         return;
       }
@@ -187,8 +281,8 @@
       spinBtn.disabled = true;
 
       const winIndex = pickWeightedIndex();
-      const won = prizes[winIndex].label;
-      const code = "WIN-" + Math.floor(1000 + Math.random() * 9000);
+      const won = prizes[winIndex];
+      const code = "MK-" + Math.floor(1000 + Math.random() * 9000);
 
       // حساب الزاوية باش توقف العجلة بالضبط على الجائزة المختارة
       const arc = (2 * Math.PI) / prizes.length;
@@ -199,56 +293,44 @@
       const targetAngle = currentAngle + 5 * 2 * Math.PI + delta;
 
       const duration = 4000;
-      const start = performance.now();
-      const initialAngle = currentAngle;
+      const startTime = performance.now();
+      const startAngle = currentAngle;
 
       function animate(now) {
-        const elapsed = now - start;
+        const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
         const easeOut = 1 - Math.pow(1 - progress, 3);
-        currentAngle = initialAngle + (targetAngle - initialAngle) * easeOut;
+        currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
         drawWheel();
 
         if (progress < 1) {
           requestAnimationFrame(animate);
         } else {
           isSpinning = false;
-          saveToSheet(name, phone, won, code);
+          const msg = 🎉 مبروك <strong>${name}</strong>!<br>النتيجة: <strong>${won.label}</strong><br>الكود: <strong>${code}</strong><br>📱 التليفون: ${phone};
+          
+          localStorage.setItem("wheel_played", msg);
+          resultBox.style.display = "block";
+          resultBox.innerHTML = msg;
+          spinBtn.textContent = "تم تسجيل مشاركتك بنجاح";
+
+          // إرسال المعلومات لـ Google Sheets
+          sendToSheet(name, phone, won.label, code);
         }
       }
+
       requestAnimationFrame(animate);
     });
 
-    async function saveToSheet(name, phone, prize, code) {
-      spinBtn.textContent = "جاري حفظ النتيجة...";
-      try {
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({ name, phone, prize, code })
-        });
-        const res = await response.json();
-
-        if (res.status === "duplicate") {
-          errorMsg.textContent = "هاد رقم الهاتف سبق ليه شارك من قبل!";
-          errorMsg.style.display = "block";
-          spinBtn.textContent = "مشاركة مكررة";
-          return;
-        }
-
-        const msg = 🎉 مبروك ${name}!<br>النتيجة: <strong>${prize}</strong><br>كود التحقق: <strong>${code}</strong>;
-        localStorage.setItem("wheel_played", msg);
-        resultBox.style.display = "block";
-        resultBox.innerHTML = msg;
-        spinBtn.textContent = "تم تسجيل مشاركتك بنجاح";
-      } catch (err) {
-        // إلى وقع مشكل فالشبكة كيبان الكود للزبون
-        const fallback = 🎉 النتيجة: <strong>${prize}</strong><br>الكود: <strong>${code}</strong>;
-        resultBox.style.display = "block";
-        resultBox.innerHTML = fallback;
-        spinBtn.textContent = "تمت المشاركة";
-      }
-   
+    // دالة الإرسال لـ Google Sheets
+    function sendToSheet(name, phone, gift, code) {
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify({ name: name, phone: phone, gift: gift, code: code })
+      }).catch(err => console.error("Error sending to sheet:", err));
     }
   </script>
+
 </body>
 </html>
