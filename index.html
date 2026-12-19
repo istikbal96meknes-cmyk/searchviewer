@@ -207,7 +207,15 @@
       }
       requestAnimationFrame(animate);
     });
-
+function sendToSheet(name, phone, gift, code) {
+  const scriptURL = "https://script.google.com/macros/s/AKfycby00TgX4kWGNoLdsMj4uzaSz6uLxna0e6mRTzZ-bnVPYjpowbsjYHjQV4PBgBeoweHq/exec";
+  fetch(scriptURL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: name, phone: phone, gift: gift, code: code })
+  });
+}
     async function saveToSheet(name, phone, prize, code) {
       spinBtn.textContent = "جاري حفظ النتيجة...";
       try {
