@@ -232,6 +232,7 @@
 
         const msg = `🎉 مبروك ${name}!<br>النتيجة: <strong>${prize}</strong><br>كود التحقق: <strong>${code}</strong>`;
         localStorage.setItem("wheel_played", msg);
+        ​sendToSheet(name, phone, prize, code);
         resultBox.style.display = "block";
         resultBox.innerHTML = msg;
         spinBtn.textContent = "تم تسجيل مشاركتك بنجاح";
