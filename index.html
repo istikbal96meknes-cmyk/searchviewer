@@ -51,7 +51,6 @@
 <body>
   <div class="card">
     <h1>شارك رأيك ودوّر العجلة 🎁</h1>
-    <p>1. افتح صفحة التقييم على Google<br>2. عمّر معلوماتك ودوّر العجلة باش تربح!</p>
 
     <!-- 1. رابط تقييم Google المباشر -->
     <a id="reviewBtn" class="btn btn-review" href="https://g.page/r/Cdyj2Zr_9Wh8EBM/review" target="_blank">
@@ -207,15 +206,7 @@
       }
       requestAnimationFrame(animate);
     });
-function sendToSheet(name, phone, gift, code) {
-  const scriptURL = "https://script.google.com/macros/s/AKfycby00TgX4kWGNoLdsMj4uzaSz6uLxna0e6mRTzZ-bnVPYjpowbsjYHjQV4PBgBeoweHq/exec";
-  fetch(scriptURL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: name, phone: phone, gift: gift, code: code })
-  });
-}
+
     async function saveToSheet(name, phone, prize, code) {
       spinBtn.textContent = "جاري حفظ النتيجة...";
       try {
